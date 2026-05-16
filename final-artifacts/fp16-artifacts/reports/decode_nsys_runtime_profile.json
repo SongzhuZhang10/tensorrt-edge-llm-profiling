@@ -1,0 +1,54 @@
+{
+  "generation": {
+    "average_time_per_token_ms": 68.19261932373047,
+    "average_tokens_per_run": 127.0,
+    "generated_tokens": 127,
+    "tokens_per_second": 14.664342880249023,
+    "total_runs": 1
+  },
+  "peak_unified_memory_bytes": 16094490624,
+  "peak_unified_memory_mb": 15348.90234375,
+  "prefill": {
+    "average_time_per_run_ms": 236.52566528320313,
+    "average_time_per_token_ms": 0.22355923056602478,
+    "average_tokens_per_run": 1058.0,
+    "computed_tokens": 1058,
+    "reused_tokens": 0,
+    "tokens_per_second": 4473.08740234375,
+    "total_runs": 1
+  },
+  "stages": [
+    {
+      "average_time_per_run_ms": 8660.462890625,
+      "gpu_time_stats": {
+        "count": 1,
+        "max_ms": 8660.462890625,
+        "mean_ms": 8660.462890625,
+        "median_ms": 8660.462890625,
+        "min_ms": 8660.462890625,
+        "p95_ms": 8660.462890625,
+        "p99_ms": 8660.462890625,
+        "stddev_ms": 0.0
+      },
+      "stage_id": "llm_generation",
+      "total_gpu_time_ms": 8660.462890625,
+      "total_runs": 1
+    },
+    {
+      "average_time_per_run_ms": 236.52566528320313,
+      "gpu_time_stats": {
+        "count": 1,
+        "max_ms": 236.52566528320313,
+        "mean_ms": 236.52566528320313,
+        "median_ms": 236.52566528320313,
+        "min_ms": 236.52566528320313,
+        "p95_ms": 236.52566528320313,
+        "p99_ms": 236.52566528320313,
+        "stddev_ms": 0.0
+      },
+      "stage_id": "llm_prefill",
+      "total_gpu_time_ms": 236.52566528320313,
+      "total_runs": 1
+    }
+  ]
+}

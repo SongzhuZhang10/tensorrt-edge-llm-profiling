@@ -1,0 +1,1393 @@
+{
+  "actual_output_token_count": 128,
+  "collection_backend": "tensorrt_edge_llm",
+  "collection_profile": "basic",
+  "iteration_comparison": [
+    {
+      "attention_kernel_ids": 32,
+      "gemm_kernel_ids": 193,
+      "iteration": 32,
+      "kernel_id_count": 616,
+      "launch_count": 616,
+      "launch_skip": 19096,
+      "phase_filter": "LLM_GENERATION/",
+      "report_path": "/home/songzhu3/gpu-profiling/nvfp4-artifacts/reports/decode_iter032.ncu-rep",
+      "total_gpu_time_ms": 29.68466
+    },
+    {
+      "attention_kernel_ids": 32,
+      "gemm_kernel_ids": 193,
+      "iteration": 64,
+      "kernel_id_count": 616,
+      "launch_count": 616,
+      "launch_skip": 38808,
+      "phase_filter": "LLM_GENERATION/",
+      "report_path": "/home/songzhu3/gpu-profiling/nvfp4-artifacts/reports/decode_iter064.ncu-rep",
+      "total_gpu_time_ms": 29.887124
+    },
+    {
+      "attention_kernel_ids": 32,
+      "gemm_kernel_ids": 193,
+      "iteration": 96,
+      "kernel_id_count": 616,
+      "launch_count": 616,
+      "launch_skip": 58520,
+      "phase_filter": "LLM_GENERATION/",
+      "report_path": "/home/songzhu3/gpu-profiling/nvfp4-artifacts/reports/decode_iter096.ncu-rep",
+      "total_gpu_time_ms": 29.542013
+    }
+  ],
+  "iteration_selection": {
+    "actual_output_token_count": 128,
+    "decode_loop_count": 127,
+    "fractions": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "iteration_phase_filters": {
+      "32": "Decode_Iter\\[32\\/128\\,Active=1\\]",
+      "64": "Decode_Iter\\[64\\/128\\,Active=1\\]",
+      "96": "Decode_Iter\\[96\\/128\\,Active=1\\]"
+    },
+    "iteration_range_names": {
+      "32": "DECODE_ITER_032",
+      "64": "DECODE_ITER_064",
+      "96": "DECODE_ITER_096"
+    },
+    "iterations": [
+      32,
+      64,
+      96
+    ],
+    "representative_iteration": 64
+  },
+  "iteration_total_gpu_time_ms": {
+    "count": 3,
+    "max": 29.887124,
+    "mean": 29.704599,
+    "median": 29.68466,
+    "min": 29.542013,
+    "p95": 29.887124,
+    "p99": 29.887124,
+    "stddev": 0.1415946641438155
+  },
+  "ncu_mode": "steady_state_iterations",
+  "per_iteration": {
+    "32": {
+      "actual_output_token_count": 128,
+      "iteration": 32,
+      "launch_count": 616,
+      "launch_skip": 19096,
+      "metadata_json": "/home/songzhu3/gpu-profiling/nvfp4-artifacts/reports/decode_iter032_ncu_run_metadata.json",
+      "ncu_summary": {
+        "family_counts": {
+          "attention_like": 32,
+          "gemm_like": 193,
+          "other": 391
+        },
+        "family_time_ns": {
+          "attention_like": 864020,
+          "gemm_like": 26915226,
+          "other": 1905414
+        },
+        "inference_like_kernel_count": 225,
+        "is_rng_copy_only": false,
+        "kernel_id_count": 616,
+        "rng_copy_kernel_count": 0,
+        "top_kernels": [
+          {
+            "count": 160,
+            "family": "gemm_like",
+            "kernel_name": "cutlass3x_sm100_bstensorop_s128x64x64gemm_block_scaled_ue4m3xf4_ue4m3xf4_f32_f16_f16_128x64x256_0_tnn_align32_o_vs16_1sm_bias_f16_relu"
+          },
+          {
+            "count": 96,
+            "family": "other",
+            "kernel_name": "__myl_ConcReshReshMove_0x9e01a9325c524679f1c635107d24fa39"
+          },
+          {
+            "count": 64,
+            "family": "other",
+            "kernel_name": "__myl_Cast_0xa6bd7448f6382143384a3d70e3e8c1a6"
+          },
+          {
+            "count": 33,
+            "family": "other",
+            "kernel_name": "__myl_CastMulMeanAddSqrtDivMulCastMul_0x70a609595f134aa262794eaef6c2b62f"
+          },
+          {
+            "count": 32,
+            "family": "other",
+            "kernel_name": "__myl_Cast_0xd6798ff403c19ccba1b5f0d067e02cc5"
+          }
+        ],
+        "total_gpu_time_ns": 29684660
+      },
+      "phase_filter": "LLM_GENERATION/",
+      "range_name": "DECODE_ITER_032",
+      "report_path": "/home/songzhu3/gpu-profiling/nvfp4-artifacts/reports/decode_iter032.ncu-rep",
+      "runtime_profile_json": null,
+      "selection_strategy": "outer_generation_launch_window",
+      "slice_summary": {
+        "family_counts": {
+          "attention_like": 32,
+          "gemm_like": 193,
+          "other": 391
+        },
+        "family_time_ns": {
+          "attention_like": 864020,
+          "gemm_like": 26915226,
+          "other": 1905414
+        },
+        "kernel_id_count": 616,
+        "kernel_name_count": 110,
+        "top_kernels": [
+          {
+            "avg_duration_ns": 69683,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 7.830437500000004,
+            "avg_warps_pct": 13.6506875,
+            "count": 160,
+            "family": "gemm_like",
+            "kernel_name": "cutlass3x_sm100_bstensorop_s128x64x64gemm_block_scaled_ue4m3xf4_ue4m3xf4_f32_f16_f16_128x64x256_0_tnn_align32_o_vs16_1sm_bias_f16_relu",
+            "total_duration_ns": 11149416
+          },
+          {
+            "avg_duration_ns": 346715,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 21.397096774193553,
+            "avg_warps_pct": 16.913225806451614,
+            "count": 31,
+            "family": "gemm_like",
+            "kernel_name": "__mye6773dual_gemm_fused_kdag_0x76597598e7edff83d1ddec25a65f208a_tensorop256x128_cga2x4_sm2_acc_float",
+            "total_duration_ns": 10748180
+          },
+          {
+            "avg_duration_ns": 4680000,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 44.53,
+            "avg_warps_pct": 16.13,
+            "count": 1,
+            "family": "gemm_like",
+            "kernel_name": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x256x32_stage3_warpsize2x4x1_tensor16x8x16_fused",
+            "total_duration_ns": 4680000
+          },
+          {
+            "avg_duration_ns": 27000,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 5.530312500000001,
+            "avg_warps_pct": 15.677812500000003,
+            "count": 32,
+            "family": "attention_like",
+            "kernel_name": "kernel_mha",
+            "total_duration_ns": 864020
+          },
+          {
+            "avg_duration_ns": 4393,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 8.441770833333331,
+            "avg_warps_pct": 75.34447916666663,
+            "count": 96,
+            "family": "other",
+            "kernel_name": "__myl_ConcReshReshMove_0x9e01a9325c524679f1c635107d24fa39",
+            "total_duration_ns": 421737
+          },
+          {
+            "avg_duration_ns": 337630,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 22.0,
+            "avg_warps_pct": 15.81,
+            "count": 1,
+            "family": "gemm_like",
+            "kernel_name": "__mye4876dual_gemm_fused_kdag_0x76597598e7edff83d1ddec25a65f208a_tensorop256x128_cga2x4_sm2_acc_float",
+            "total_duration_ns": 337630
+          },
+          {
+            "avg_duration_ns": 3495,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.29046874999999994,
+            "avg_warps_pct": 16.11515625,
+            "count": 64,
+            "family": "other",
+            "kernel_name": "__myl_Cast_0xa6bd7448f6382143384a3d70e3e8c1a6",
+            "total_duration_ns": 223709
+          },
+          {
+            "avg_duration_ns": 7105,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.18870967741935485,
+            "avg_warps_pct": 16.190967741935484,
+            "count": 31,
+            "family": "other",
+            "kernel_name": "__myl_AddCastMulMeanAddSqrtDivMulCastMul_0xddb8a1b072d141cae8e38b595f118f11",
+            "total_duration_ns": 220270
+          },
+          {
+            "avg_duration_ns": 6024,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 1.24125,
+            "avg_warps_pct": 6.4684375,
+            "count": 32,
+            "family": "other",
+            "kernel_name": "void kernel::applyRopeWriteKV<__half, __half>(T1 *, T1 *, const T1 *, T2 *, const float *, const int *, const int *, const float *, int, int, int, unsigned int, unsigned int, unsigned int, unsigned int, int, int, bool)",
+            "total_duration_ns": 192790
+          },
+          {
+            "avg_duration_ns": 5604,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.20424242424242434,
+            "avg_warps_pct": 15.963030303030303,
+            "count": 33,
+            "family": "other",
+            "kernel_name": "__myl_CastMulMeanAddSqrtDivMulCastMul_0x70a609595f134aa262794eaef6c2b62f",
+            "total_duration_ns": 184960
+          },
+          {
+            "avg_duration_ns": 3450,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 1.1878125000000004,
+            "avg_warps_pct": 16.2515625,
+            "count": 32,
+            "family": "other",
+            "kernel_name": "__myl_Cast_0xd6798ff403c19ccba1b5f0d067e02cc5",
+            "total_duration_ns": 110400
+          },
+          {
+            "avg_duration_ns": 91390,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 13.52,
+            "avg_warps_pct": 16.62,
+            "count": 1,
+            "family": "other",
+            "kernel_name": "void trt_edgellm::topKStage1<256, 8>(const float *, float *, int *, float *, trt_edgellm::SamplingParams)",
+            "total_duration_ns": 91390
+          },
+          {
+            "avg_duration_ns": 33700,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.91,
+            "avg_warps_pct": 16.19,
+            "count": 1,
+            "family": "other",
+            "kernel_name": "void trt_edgellm::topKStage2Sampling<256>(const int *, float *, int *, trt_edgellm::SamplingParams, unsigned long, unsigned long)",
+            "total_duration_ns": 33700
+          },
+          {
+            "avg_duration_ns": 15330,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.02,
+            "avg_warps_pct": 2.83,
+            "count": 1,
+            "family": "other",
+            "kernel_name": "kernel::<unnamed>::embeddingLookupKernel(const int *, const __half *, __half *, long, long, int, long)",
+            "total_duration_ns": 15330
+          },
+          {
+            "avg_duration_ns": 6560,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.32999999999999996,
+            "avg_warps_pct": 31.955,
+            "count": 2,
+            "family": "other",
+            "kernel_name": "__myl_Dyna_0x87fd6dc5544984a7b62a51476e86d5c7",
+            "total_duration_ns": 13120
+          },
+          {
+            "avg_duration_ns": 8060,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.21,
+            "avg_warps_pct": 30.66,
+            "count": 1,
+            "family": "other",
+            "kernel_name": "__myl_Dyna_0xe94e5ae0cdadd43599367a70af3feef7",
+            "total_duration_ns": 8060
+          },
+          {
+            "avg_duration_ns": 3710,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.45999999999999996,
+            "avg_warps_pct": 31.055,
+            "count": 2,
+            "family": "other",
+            "kernel_name": "__myl_Dyna_0xf9f15651dfa247276188c2a3d15c35e1",
+            "total_duration_ns": 7420
+          },
+          {
+            "avg_duration_ns": 3570,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.48,
+            "avg_warps_pct": 30.975,
+            "count": 2,
+            "family": "other",
+            "kernel_name": "__myl_Dyna_0xd6c64952db8b6fabc96b53afd24520f2",
+            "total_duration_ns": 7140
+          },
+          {
+            "avg_duration_ns": 2945,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.015,
+            "avg_warps_pct": 1.455,
+            "count": 2,
+            "family": "other",
+            "kernel_name": "kernel::incrementLengthTensorKernel(int *, const int *, int, int)",
+            "total_duration_ns": 5890
+          },
+          {
+            "avg_duration_ns": 5630,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.3,
+            "avg_warps_pct": 33.55,
+            "count": 1,
+            "family": "other",
+            "kernel_name": "__myl_Dyna_0x0b909e711b7967e2373e5d0ae65de6b3",
+            "total_duration_ns": 5630
+          }
+        ],
+        "total_gpu_time_ns": 29684660
+      },
+      "top_gemm_kernels": [
+        {
+          "avg_duration_ns": 69683,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 7.830437500000004,
+          "avg_warps_pct": 13.6506875,
+          "count": 160,
+          "family": "gemm_like",
+          "kernel_name": "cutlass3x_sm100_bstensorop_s128x64x64gemm_block_scaled_ue4m3xf4_ue4m3xf4_f32_f16_f16_128x64x256_0_tnn_align32_o_vs16_1sm_bias_f16_relu",
+          "total_duration_ns": 11149416
+        },
+        {
+          "avg_duration_ns": 346715,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 21.397096774193553,
+          "avg_warps_pct": 16.913225806451614,
+          "count": 31,
+          "family": "gemm_like",
+          "kernel_name": "__mye6773dual_gemm_fused_kdag_0x76597598e7edff83d1ddec25a65f208a_tensorop256x128_cga2x4_sm2_acc_float",
+          "total_duration_ns": 10748180
+        },
+        {
+          "avg_duration_ns": 4680000,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 44.53,
+          "avg_warps_pct": 16.13,
+          "count": 1,
+          "family": "gemm_like",
+          "kernel_name": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x256x32_stage3_warpsize2x4x1_tensor16x8x16_fused",
+          "total_duration_ns": 4680000
+        },
+        {
+          "avg_duration_ns": 337630,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 22.0,
+          "avg_warps_pct": 15.81,
+          "count": 1,
+          "family": "gemm_like",
+          "kernel_name": "__mye4876dual_gemm_fused_kdag_0x76597598e7edff83d1ddec25a65f208a_tensorop256x128_cga2x4_sm2_acc_float",
+          "total_duration_ns": 337630
+        }
+      ],
+      "top_kernels": [
+        {
+          "avg_duration_ns": 69683,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 7.830437500000004,
+          "avg_warps_pct": 13.6506875,
+          "count": 160,
+          "family": "gemm_like",
+          "kernel_name": "cutlass3x_sm100_bstensorop_s128x64x64gemm_block_scaled_ue4m3xf4_ue4m3xf4_f32_f16_f16_128x64x256_0_tnn_align32_o_vs16_1sm_bias_f16_relu",
+          "total_duration_ns": 11149416
+        },
+        {
+          "avg_duration_ns": 346715,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 21.397096774193553,
+          "avg_warps_pct": 16.913225806451614,
+          "count": 31,
+          "family": "gemm_like",
+          "kernel_name": "__mye6773dual_gemm_fused_kdag_0x76597598e7edff83d1ddec25a65f208a_tensorop256x128_cga2x4_sm2_acc_float",
+          "total_duration_ns": 10748180
+        },
+        {
+          "avg_duration_ns": 4680000,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 44.53,
+          "avg_warps_pct": 16.13,
+          "count": 1,
+          "family": "gemm_like",
+          "kernel_name": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x256x32_stage3_warpsize2x4x1_tensor16x8x16_fused",
+          "total_duration_ns": 4680000
+        },
+        {
+          "avg_duration_ns": 27000,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 5.530312500000001,
+          "avg_warps_pct": 15.677812500000003,
+          "count": 32,
+          "family": "attention_like",
+          "kernel_name": "kernel_mha",
+          "total_duration_ns": 864020
+        },
+        {
+          "avg_duration_ns": 4393,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 8.441770833333331,
+          "avg_warps_pct": 75.34447916666663,
+          "count": 96,
+          "family": "other",
+          "kernel_name": "__myl_ConcReshReshMove_0x9e01a9325c524679f1c635107d24fa39",
+          "total_duration_ns": 421737
+        },
+        {
+          "avg_duration_ns": 337630,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 22.0,
+          "avg_warps_pct": 15.81,
+          "count": 1,
+          "family": "gemm_like",
+          "kernel_name": "__mye4876dual_gemm_fused_kdag_0x76597598e7edff83d1ddec25a65f208a_tensorop256x128_cga2x4_sm2_acc_float",
+          "total_duration_ns": 337630
+        },
+        {
+          "avg_duration_ns": 3495,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 0.29046874999999994,
+          "avg_warps_pct": 16.11515625,
+          "count": 64,
+          "family": "other",
+          "kernel_name": "__myl_Cast_0xa6bd7448f6382143384a3d70e3e8c1a6",
+          "total_duration_ns": 223709
+        },
+        {
+          "avg_duration_ns": 7105,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 0.18870967741935485,
+          "avg_warps_pct": 16.190967741935484,
+          "count": 31,
+          "family": "other",
+          "kernel_name": "__myl_AddCastMulMeanAddSqrtDivMulCastMul_0xddb8a1b072d141cae8e38b595f118f11",
+          "total_duration_ns": 220270
+        },
+        {
+          "avg_duration_ns": 6024,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 1.24125,
+          "avg_warps_pct": 6.4684375,
+          "count": 32,
+          "family": "other",
+          "kernel_name": "void kernel::applyRopeWriteKV<__half, __half>(T1 *, T1 *, const T1 *, T2 *, const float *, const int *, const int *, const float *, int, int, int, unsigned int, unsigned int, unsigned int, unsigned int, int, int, bool)",
+          "total_duration_ns": 192790
+        },
+        {
+          "avg_duration_ns": 5604,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 0.20424242424242434,
+          "avg_warps_pct": 15.963030303030303,
+          "count": 33,
+          "family": "other",
+          "kernel_name": "__myl_CastMulMeanAddSqrtDivMulCastMul_0x70a609595f134aa262794eaef6c2b62f",
+          "total_duration_ns": 184960
+        }
+      ]
+    },
+    "64": {
+      "actual_output_token_count": 128,
+      "iteration": 64,
+      "launch_count": 616,
+      "launch_skip": 38808,
+      "metadata_json": "/home/songzhu3/gpu-profiling/nvfp4-artifacts/reports/decode_iter064_ncu_run_metadata.json",
+      "ncu_summary": {
+        "family_counts": {
+          "attention_like": 32,
+          "gemm_like": 193,
+          "other": 391
+        },
+        "family_time_ns": {
+          "attention_like": 888150,
+          "gemm_like": 27041909,
+          "other": 1957065
+        },
+        "inference_like_kernel_count": 225,
+        "is_rng_copy_only": false,
+        "kernel_id_count": 616,
+        "rng_copy_kernel_count": 0,
+        "top_kernels": [
+          {
+            "count": 160,
+            "family": "gemm_like",
+            "kernel_name": "cutlass3x_sm100_bstensorop_s128x64x64gemm_block_scaled_ue4m3xf4_ue4m3xf4_f32_f16_f16_128x64x256_0_tnn_align32_o_vs16_1sm_bias_f16_relu"
+          },
+          {
+            "count": 96,
+            "family": "other",
+            "kernel_name": "__myl_ConcReshReshMove_0x9e01a9325c524679f1c635107d24fa39"
+          },
+          {
+            "count": 64,
+            "family": "other",
+            "kernel_name": "__myl_Cast_0xa6bd7448f6382143384a3d70e3e8c1a6"
+          },
+          {
+            "count": 33,
+            "family": "other",
+            "kernel_name": "__myl_CastMulMeanAddSqrtDivMulCastMul_0x70a609595f134aa262794eaef6c2b62f"
+          },
+          {
+            "count": 32,
+            "family": "other",
+            "kernel_name": "__myl_Cast_0xd6798ff403c19ccba1b5f0d067e02cc5"
+          }
+        ],
+        "total_gpu_time_ns": 29887124
+      },
+      "phase_filter": "LLM_GENERATION/",
+      "range_name": "DECODE_ITER_064",
+      "report_path": "/home/songzhu3/gpu-profiling/nvfp4-artifacts/reports/decode_iter064.ncu-rep",
+      "runtime_profile_json": null,
+      "selection_strategy": "outer_generation_launch_window",
+      "slice_summary": {
+        "family_counts": {
+          "attention_like": 32,
+          "gemm_like": 193,
+          "other": 391
+        },
+        "family_time_ns": {
+          "attention_like": 888150,
+          "gemm_like": 27041909,
+          "other": 1957065
+        },
+        "kernel_id_count": 616,
+        "kernel_name_count": 110,
+        "top_kernels": [
+          {
+            "avg_duration_ns": 69912,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 7.77825,
+            "avg_warps_pct": 14.123437500000005,
+            "count": 160,
+            "family": "gemm_like",
+            "kernel_name": "cutlass3x_sm100_bstensorop_s128x64x64gemm_block_scaled_ue4m3xf4_ue4m3xf4_f32_f16_f16_128x64x256_0_tnn_align32_o_vs16_1sm_bias_f16_relu",
+            "total_duration_ns": 11186039
+          },
+          {
+            "avg_duration_ns": 351315,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 21.127096774193546,
+            "avg_warps_pct": 16.788387096774194,
+            "count": 31,
+            "family": "gemm_like",
+            "kernel_name": "__mye6773dual_gemm_fused_kdag_0x76597598e7edff83d1ddec25a65f208a_tensorop256x128_cga2x4_sm2_acc_float",
+            "total_duration_ns": 10890770
+          },
+          {
+            "avg_duration_ns": 4630000,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 45.03,
+            "avg_warps_pct": 16.25,
+            "count": 1,
+            "family": "gemm_like",
+            "kernel_name": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x256x32_stage3_warpsize2x4x1_tensor16x8x16_fused",
+            "total_duration_ns": 4630000
+          },
+          {
+            "avg_duration_ns": 27754,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 5.381874999999999,
+            "avg_warps_pct": 15.746875000000003,
+            "count": 32,
+            "family": "attention_like",
+            "kernel_name": "kernel_mha",
+            "total_duration_ns": 888150
+          },
+          {
+            "avg_duration_ns": 4634,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 7.9488541666666634,
+            "avg_warps_pct": 82.85552083333334,
+            "count": 96,
+            "family": "other",
+            "kernel_name": "__myl_ConcReshReshMove_0x9e01a9325c524679f1c635107d24fa39",
+            "total_duration_ns": 444919
+          },
+          {
+            "avg_duration_ns": 335100,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 22.09,
+            "avg_warps_pct": 16.87,
+            "count": 1,
+            "family": "gemm_like",
+            "kernel_name": "__mye4876dual_gemm_fused_kdag_0x76597598e7edff83d1ddec25a65f208a_tensorop256x128_cga2x4_sm2_acc_float",
+            "total_duration_ns": 335100
+          },
+          {
+            "avg_duration_ns": 3753,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.2673437499999998,
+            "avg_warps_pct": 16.182343750000005,
+            "count": 64,
+            "family": "other",
+            "kernel_name": "__myl_Cast_0xa6bd7448f6382143384a3d70e3e8c1a6",
+            "total_duration_ns": 240240
+          },
+          {
+            "avg_duration_ns": 6513,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.20193548387096769,
+            "avg_warps_pct": 16.692258064516132,
+            "count": 31,
+            "family": "other",
+            "kernel_name": "__myl_AddCastMulMeanAddSqrtDivMulCastMul_0xddb8a1b072d141cae8e38b595f118f11",
+            "total_duration_ns": 201930
+          },
+          {
+            "avg_duration_ns": 5655,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.20212121212121217,
+            "avg_warps_pct": 16.616060606060604,
+            "count": 33,
+            "family": "other",
+            "kernel_name": "__myl_CastMulMeanAddSqrtDivMulCastMul_0x70a609595f134aa262794eaef6c2b62f",
+            "total_duration_ns": 186640
+          },
+          {
+            "avg_duration_ns": 5635,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 1.3043750000000003,
+            "avg_warps_pct": 6.6781250000000005,
+            "count": 32,
+            "family": "other",
+            "kernel_name": "void kernel::applyRopeWriteKV<__half, __half>(T1 *, T1 *, const T1 *, T2 *, const float *, const int *, const int *, const float *, int, int, int, unsigned int, unsigned int, unsigned int, unsigned int, int, int, bool)",
+            "total_duration_ns": 180340
+          },
+          {
+            "avg_duration_ns": 3809,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 1.0721874999999998,
+            "avg_warps_pct": 16.246250000000003,
+            "count": 32,
+            "family": "other",
+            "kernel_name": "__myl_Cast_0xd6798ff403c19ccba1b5f0d067e02cc5",
+            "total_duration_ns": 121890
+          },
+          {
+            "avg_duration_ns": 86980,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 14.21,
+            "avg_warps_pct": 16.73,
+            "count": 1,
+            "family": "other",
+            "kernel_name": "void trt_edgellm::topKStage1<256, 8>(const float *, float *, int *, float *, trt_edgellm::SamplingParams)",
+            "total_duration_ns": 86980
+          },
+          {
+            "avg_duration_ns": 34400,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.89,
+            "avg_warps_pct": 16.46,
+            "count": 1,
+            "family": "other",
+            "kernel_name": "void trt_edgellm::topKStage2Sampling<256>(const int *, float *, int *, trt_edgellm::SamplingParams, unsigned long, unsigned long)",
+            "total_duration_ns": 34400
+          },
+          {
+            "avg_duration_ns": 15810,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.02,
+            "avg_warps_pct": 2.93,
+            "count": 1,
+            "family": "other",
+            "kernel_name": "kernel::<unnamed>::embeddingLookupKernel(const int *, const __half *, __half *, long, long, int, long)",
+            "total_duration_ns": 15810
+          },
+          {
+            "avg_duration_ns": 4575,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.375,
+            "avg_warps_pct": 32.665,
+            "count": 2,
+            "family": "other",
+            "kernel_name": "__myl_Dyna_0xd6c64952db8b6fabc96b53afd24520f2",
+            "total_duration_ns": 9150
+          },
+          {
+            "avg_duration_ns": 4480,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.385,
+            "avg_warps_pct": 33.010000000000005,
+            "count": 2,
+            "family": "other",
+            "kernel_name": "__myl_Dyna_0xf9f15651dfa247276188c2a3d15c35e1",
+            "total_duration_ns": 8960
+          },
+          {
+            "avg_duration_ns": 8900,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.19,
+            "avg_warps_pct": 30.24,
+            "count": 1,
+            "family": "other",
+            "kernel_name": "__myl_Dyna_0x2d9270e5aa88283b0e6f9a6c3e32251e",
+            "total_duration_ns": 8900
+          },
+          {
+            "avg_duration_ns": 4355,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.4,
+            "avg_warps_pct": 32.68,
+            "count": 2,
+            "family": "other",
+            "kernel_name": "__myl_Dyna_0x87fd6dc5544984a7b62a51476e86d5c7",
+            "total_duration_ns": 8710
+          },
+          {
+            "avg_duration_ns": 7870,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.22,
+            "avg_warps_pct": 31.61,
+            "count": 1,
+            "family": "other",
+            "kernel_name": "__myl_Dyna_0x92c221a4770cbda262a09a1a4f78d8a9",
+            "total_duration_ns": 7870
+          },
+          {
+            "avg_duration_ns": 6270,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.27,
+            "avg_warps_pct": 33.05,
+            "count": 1,
+            "family": "other",
+            "kernel_name": "__myl_Dyna_0x7d6cd77cbbbd9dd825c94ae4b4d17631",
+            "total_duration_ns": 6270
+          }
+        ],
+        "total_gpu_time_ns": 29887124
+      },
+      "top_gemm_kernels": [
+        {
+          "avg_duration_ns": 69912,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 7.77825,
+          "avg_warps_pct": 14.123437500000005,
+          "count": 160,
+          "family": "gemm_like",
+          "kernel_name": "cutlass3x_sm100_bstensorop_s128x64x64gemm_block_scaled_ue4m3xf4_ue4m3xf4_f32_f16_f16_128x64x256_0_tnn_align32_o_vs16_1sm_bias_f16_relu",
+          "total_duration_ns": 11186039
+        },
+        {
+          "avg_duration_ns": 351315,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 21.127096774193546,
+          "avg_warps_pct": 16.788387096774194,
+          "count": 31,
+          "family": "gemm_like",
+          "kernel_name": "__mye6773dual_gemm_fused_kdag_0x76597598e7edff83d1ddec25a65f208a_tensorop256x128_cga2x4_sm2_acc_float",
+          "total_duration_ns": 10890770
+        },
+        {
+          "avg_duration_ns": 4630000,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 45.03,
+          "avg_warps_pct": 16.25,
+          "count": 1,
+          "family": "gemm_like",
+          "kernel_name": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x256x32_stage3_warpsize2x4x1_tensor16x8x16_fused",
+          "total_duration_ns": 4630000
+        },
+        {
+          "avg_duration_ns": 335100,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 22.09,
+          "avg_warps_pct": 16.87,
+          "count": 1,
+          "family": "gemm_like",
+          "kernel_name": "__mye4876dual_gemm_fused_kdag_0x76597598e7edff83d1ddec25a65f208a_tensorop256x128_cga2x4_sm2_acc_float",
+          "total_duration_ns": 335100
+        }
+      ],
+      "top_kernels": [
+        {
+          "avg_duration_ns": 69912,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 7.77825,
+          "avg_warps_pct": 14.123437500000005,
+          "count": 160,
+          "family": "gemm_like",
+          "kernel_name": "cutlass3x_sm100_bstensorop_s128x64x64gemm_block_scaled_ue4m3xf4_ue4m3xf4_f32_f16_f16_128x64x256_0_tnn_align32_o_vs16_1sm_bias_f16_relu",
+          "total_duration_ns": 11186039
+        },
+        {
+          "avg_duration_ns": 351315,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 21.127096774193546,
+          "avg_warps_pct": 16.788387096774194,
+          "count": 31,
+          "family": "gemm_like",
+          "kernel_name": "__mye6773dual_gemm_fused_kdag_0x76597598e7edff83d1ddec25a65f208a_tensorop256x128_cga2x4_sm2_acc_float",
+          "total_duration_ns": 10890770
+        },
+        {
+          "avg_duration_ns": 4630000,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 45.03,
+          "avg_warps_pct": 16.25,
+          "count": 1,
+          "family": "gemm_like",
+          "kernel_name": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x256x32_stage3_warpsize2x4x1_tensor16x8x16_fused",
+          "total_duration_ns": 4630000
+        },
+        {
+          "avg_duration_ns": 27754,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 5.381874999999999,
+          "avg_warps_pct": 15.746875000000003,
+          "count": 32,
+          "family": "attention_like",
+          "kernel_name": "kernel_mha",
+          "total_duration_ns": 888150
+        },
+        {
+          "avg_duration_ns": 4634,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 7.9488541666666634,
+          "avg_warps_pct": 82.85552083333334,
+          "count": 96,
+          "family": "other",
+          "kernel_name": "__myl_ConcReshReshMove_0x9e01a9325c524679f1c635107d24fa39",
+          "total_duration_ns": 444919
+        },
+        {
+          "avg_duration_ns": 335100,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 22.09,
+          "avg_warps_pct": 16.87,
+          "count": 1,
+          "family": "gemm_like",
+          "kernel_name": "__mye4876dual_gemm_fused_kdag_0x76597598e7edff83d1ddec25a65f208a_tensorop256x128_cga2x4_sm2_acc_float",
+          "total_duration_ns": 335100
+        },
+        {
+          "avg_duration_ns": 3753,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 0.2673437499999998,
+          "avg_warps_pct": 16.182343750000005,
+          "count": 64,
+          "family": "other",
+          "kernel_name": "__myl_Cast_0xa6bd7448f6382143384a3d70e3e8c1a6",
+          "total_duration_ns": 240240
+        },
+        {
+          "avg_duration_ns": 6513,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 0.20193548387096769,
+          "avg_warps_pct": 16.692258064516132,
+          "count": 31,
+          "family": "other",
+          "kernel_name": "__myl_AddCastMulMeanAddSqrtDivMulCastMul_0xddb8a1b072d141cae8e38b595f118f11",
+          "total_duration_ns": 201930
+        },
+        {
+          "avg_duration_ns": 5655,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 0.20212121212121217,
+          "avg_warps_pct": 16.616060606060604,
+          "count": 33,
+          "family": "other",
+          "kernel_name": "__myl_CastMulMeanAddSqrtDivMulCastMul_0x70a609595f134aa262794eaef6c2b62f",
+          "total_duration_ns": 186640
+        },
+        {
+          "avg_duration_ns": 5635,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 1.3043750000000003,
+          "avg_warps_pct": 6.6781250000000005,
+          "count": 32,
+          "family": "other",
+          "kernel_name": "void kernel::applyRopeWriteKV<__half, __half>(T1 *, T1 *, const T1 *, T2 *, const float *, const int *, const int *, const float *, int, int, int, unsigned int, unsigned int, unsigned int, unsigned int, int, int, bool)",
+          "total_duration_ns": 180340
+        }
+      ]
+    },
+    "96": {
+      "actual_output_token_count": 128,
+      "iteration": 96,
+      "launch_count": 616,
+      "launch_skip": 58520,
+      "metadata_json": "/home/songzhu3/gpu-profiling/nvfp4-artifacts/reports/decode_iter096_ncu_run_metadata.json",
+      "ncu_summary": {
+        "family_counts": {
+          "attention_like": 32,
+          "gemm_like": 193,
+          "other": 391
+        },
+        "family_time_ns": {
+          "attention_like": 885800,
+          "gemm_like": 26723798,
+          "other": 1932415
+        },
+        "inference_like_kernel_count": 225,
+        "is_rng_copy_only": false,
+        "kernel_id_count": 616,
+        "rng_copy_kernel_count": 0,
+        "top_kernels": [
+          {
+            "count": 160,
+            "family": "gemm_like",
+            "kernel_name": "cutlass3x_sm100_bstensorop_s128x64x64gemm_block_scaled_ue4m3xf4_ue4m3xf4_f32_f16_f16_128x64x256_0_tnn_align32_o_vs16_1sm_bias_f16_relu"
+          },
+          {
+            "count": 96,
+            "family": "other",
+            "kernel_name": "__myl_ConcReshReshMove_0x9e01a9325c524679f1c635107d24fa39"
+          },
+          {
+            "count": 64,
+            "family": "other",
+            "kernel_name": "__myl_Cast_0xa6bd7448f6382143384a3d70e3e8c1a6"
+          },
+          {
+            "count": 33,
+            "family": "other",
+            "kernel_name": "__myl_CastMulMeanAddSqrtDivMulCastMul_0x70a609595f134aa262794eaef6c2b62f"
+          },
+          {
+            "count": 32,
+            "family": "other",
+            "kernel_name": "__myl_Cast_0xd6798ff403c19ccba1b5f0d067e02cc5"
+          }
+        ],
+        "total_gpu_time_ns": 29542013
+      },
+      "phase_filter": "LLM_GENERATION/",
+      "range_name": "DECODE_ITER_096",
+      "report_path": "/home/songzhu3/gpu-profiling/nvfp4-artifacts/reports/decode_iter096.ncu-rep",
+      "runtime_profile_json": null,
+      "selection_strategy": "outer_generation_launch_window",
+      "slice_summary": {
+        "family_counts": {
+          "attention_like": 32,
+          "gemm_like": 193,
+          "other": 391
+        },
+        "family_time_ns": {
+          "attention_like": 885800,
+          "gemm_like": 26723798,
+          "other": 1932415
+        },
+        "kernel_id_count": 616,
+        "kernel_name_count": 110,
+        "top_kernels": [
+          {
+            "avg_duration_ns": 70005,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 7.779312499999999,
+            "avg_warps_pct": 13.874062499999999,
+            "count": 160,
+            "family": "gemm_like",
+            "kernel_name": "cutlass3x_sm100_bstensorop_s128x64x64gemm_block_scaled_ue4m3xf4_ue4m3xf4_f32_f16_f16_128x64x256_0_tnn_align32_o_vs16_1sm_bias_f16_relu",
+            "total_duration_ns": 11200848
+          },
+          {
+            "avg_duration_ns": 348549,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 21.30322580645161,
+            "avg_warps_pct": 16.531612903225803,
+            "count": 31,
+            "family": "gemm_like",
+            "kernel_name": "__mye6773dual_gemm_fused_kdag_0x76597598e7edff83d1ddec25a65f208a_tensorop256x128_cga2x4_sm2_acc_float",
+            "total_duration_ns": 10805030
+          },
+          {
+            "avg_duration_ns": 4400000,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 47.4,
+            "avg_warps_pct": 15.99,
+            "count": 1,
+            "family": "gemm_like",
+            "kernel_name": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x256x32_stage3_warpsize2x4x1_tensor16x8x16_fused",
+            "total_duration_ns": 4400000
+          },
+          {
+            "avg_duration_ns": 27681,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 5.6875,
+            "avg_warps_pct": 15.736562500000002,
+            "count": 32,
+            "family": "attention_like",
+            "kernel_name": "kernel_mha",
+            "total_duration_ns": 885800
+          },
+          {
+            "avg_duration_ns": 4554,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 8.243333333333338,
+            "avg_warps_pct": 81.07208333333332,
+            "count": 96,
+            "family": "other",
+            "kernel_name": "__myl_ConcReshReshMove_0x9e01a9325c524679f1c635107d24fa39",
+            "total_duration_ns": 437229
+          },
+          {
+            "avg_duration_ns": 317920,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 23.48,
+            "avg_warps_pct": 14.62,
+            "count": 1,
+            "family": "gemm_like",
+            "kernel_name": "__mye4876dual_gemm_fused_kdag_0x76597598e7edff83d1ddec25a65f208a_tensorop256x128_cga2x4_sm2_acc_float",
+            "total_duration_ns": 317920
+          },
+          {
+            "avg_duration_ns": 3546,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.28656250000000005,
+            "avg_warps_pct": 16.118125,
+            "count": 64,
+            "family": "other",
+            "kernel_name": "__myl_Cast_0xa6bd7448f6382143384a3d70e3e8c1a6",
+            "total_duration_ns": 226950
+          },
+          {
+            "avg_duration_ns": 6442,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.20419354838709683,
+            "avg_warps_pct": 16.204516129032253,
+            "count": 31,
+            "family": "other",
+            "kernel_name": "__myl_AddCastMulMeanAddSqrtDivMulCastMul_0xddb8a1b072d141cae8e38b595f118f11",
+            "total_duration_ns": 199710
+          },
+          {
+            "avg_duration_ns": 5684,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.2009090909090909,
+            "avg_warps_pct": 16.165757575757574,
+            "count": 33,
+            "family": "other",
+            "kernel_name": "__myl_CastMulMeanAddSqrtDivMulCastMul_0x70a609595f134aa262794eaef6c2b62f",
+            "total_duration_ns": 187590
+          },
+          {
+            "avg_duration_ns": 5796,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 1.2887499999999998,
+            "avg_warps_pct": 7.3021875,
+            "count": 32,
+            "family": "other",
+            "kernel_name": "void kernel::applyRopeWriteKV<__half, __half>(T1 *, T1 *, const T1 *, T2 *, const float *, const int *, const int *, const float *, int, int, int, unsigned int, unsigned int, unsigned int, unsigned int, int, int, bool)",
+            "total_duration_ns": 185490
+          },
+          {
+            "avg_duration_ns": 3814,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 1.0899999999999999,
+            "avg_warps_pct": 16.2384375,
+            "count": 32,
+            "family": "other",
+            "kernel_name": "__myl_Cast_0xd6798ff403c19ccba1b5f0d067e02cc5",
+            "total_duration_ns": 122058
+          },
+          {
+            "avg_duration_ns": 85760,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 14.42,
+            "avg_warps_pct": 16.68,
+            "count": 1,
+            "family": "other",
+            "kernel_name": "void trt_edgellm::topKStage1<256, 8>(const float *, float *, int *, float *, trt_edgellm::SamplingParams)",
+            "total_duration_ns": 85760
+          },
+          {
+            "avg_duration_ns": 33660,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.91,
+            "avg_warps_pct": 16.22,
+            "count": 1,
+            "family": "other",
+            "kernel_name": "void trt_edgellm::topKStage2Sampling<256>(const int *, float *, int *, trt_edgellm::SamplingParams, unsigned long, unsigned long)",
+            "total_duration_ns": 33660
+          },
+          {
+            "avg_duration_ns": 19900,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.02,
+            "avg_warps_pct": 2.83,
+            "count": 1,
+            "family": "other",
+            "kernel_name": "kernel::<unnamed>::embeddingLookupKernel(const int *, const __half *, __half *, long, long, int, long)",
+            "total_duration_ns": 19900
+          },
+          {
+            "avg_duration_ns": 8700,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.19,
+            "avg_warps_pct": 31.54,
+            "count": 1,
+            "family": "other",
+            "kernel_name": "__myl_Dyna_0xb908ac2d682e7bb77a01019a57b4e210",
+            "total_duration_ns": 8700
+          },
+          {
+            "avg_duration_ns": 4240,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.405,
+            "avg_warps_pct": 31.78,
+            "count": 2,
+            "family": "other",
+            "kernel_name": "__myl_Dyna_0x87fd6dc5544984a7b62a51476e86d5c7",
+            "total_duration_ns": 8480
+          },
+          {
+            "avg_duration_ns": 8350,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.2,
+            "avg_warps_pct": 30.2,
+            "count": 1,
+            "family": "other",
+            "kernel_name": "__myl_Dyna_0x724fefa2c7f35b5461911783f04d979f",
+            "total_duration_ns": 8350
+          },
+          {
+            "avg_duration_ns": 8160,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.21,
+            "avg_warps_pct": 31.55,
+            "count": 1,
+            "family": "other",
+            "kernel_name": "__myl_Dyna_0xcdf55429abf42bec9f92a3dde4cd45af",
+            "total_duration_ns": 8160
+          },
+          {
+            "avg_duration_ns": 7870,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.22,
+            "avg_warps_pct": 31.69,
+            "count": 1,
+            "family": "other",
+            "kernel_name": "__myl_Dyna_0x8b856817954c69af07f14330686d3b32",
+            "total_duration_ns": 7870
+          },
+          {
+            "avg_duration_ns": 7650,
+            "avg_mem_pct": null,
+            "avg_sm_pct": 0.22,
+            "avg_warps_pct": 33.98,
+            "count": 1,
+            "family": "other",
+            "kernel_name": "__myl_Dyna_0x990aa17e9b2f8a85119dd6fb591f9331",
+            "total_duration_ns": 7650
+          }
+        ],
+        "total_gpu_time_ns": 29542013
+      },
+      "top_gemm_kernels": [
+        {
+          "avg_duration_ns": 70005,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 7.779312499999999,
+          "avg_warps_pct": 13.874062499999999,
+          "count": 160,
+          "family": "gemm_like",
+          "kernel_name": "cutlass3x_sm100_bstensorop_s128x64x64gemm_block_scaled_ue4m3xf4_ue4m3xf4_f32_f16_f16_128x64x256_0_tnn_align32_o_vs16_1sm_bias_f16_relu",
+          "total_duration_ns": 11200848
+        },
+        {
+          "avg_duration_ns": 348549,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 21.30322580645161,
+          "avg_warps_pct": 16.531612903225803,
+          "count": 31,
+          "family": "gemm_like",
+          "kernel_name": "__mye6773dual_gemm_fused_kdag_0x76597598e7edff83d1ddec25a65f208a_tensorop256x128_cga2x4_sm2_acc_float",
+          "total_duration_ns": 10805030
+        },
+        {
+          "avg_duration_ns": 4400000,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 47.4,
+          "avg_warps_pct": 15.99,
+          "count": 1,
+          "family": "gemm_like",
+          "kernel_name": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x256x32_stage3_warpsize2x4x1_tensor16x8x16_fused",
+          "total_duration_ns": 4400000
+        },
+        {
+          "avg_duration_ns": 317920,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 23.48,
+          "avg_warps_pct": 14.62,
+          "count": 1,
+          "family": "gemm_like",
+          "kernel_name": "__mye4876dual_gemm_fused_kdag_0x76597598e7edff83d1ddec25a65f208a_tensorop256x128_cga2x4_sm2_acc_float",
+          "total_duration_ns": 317920
+        }
+      ],
+      "top_kernels": [
+        {
+          "avg_duration_ns": 70005,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 7.779312499999999,
+          "avg_warps_pct": 13.874062499999999,
+          "count": 160,
+          "family": "gemm_like",
+          "kernel_name": "cutlass3x_sm100_bstensorop_s128x64x64gemm_block_scaled_ue4m3xf4_ue4m3xf4_f32_f16_f16_128x64x256_0_tnn_align32_o_vs16_1sm_bias_f16_relu",
+          "total_duration_ns": 11200848
+        },
+        {
+          "avg_duration_ns": 348549,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 21.30322580645161,
+          "avg_warps_pct": 16.531612903225803,
+          "count": 31,
+          "family": "gemm_like",
+          "kernel_name": "__mye6773dual_gemm_fused_kdag_0x76597598e7edff83d1ddec25a65f208a_tensorop256x128_cga2x4_sm2_acc_float",
+          "total_duration_ns": 10805030
+        },
+        {
+          "avg_duration_ns": 4400000,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 47.4,
+          "avg_warps_pct": 15.99,
+          "count": 1,
+          "family": "gemm_like",
+          "kernel_name": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x256x32_stage3_warpsize2x4x1_tensor16x8x16_fused",
+          "total_duration_ns": 4400000
+        },
+        {
+          "avg_duration_ns": 27681,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 5.6875,
+          "avg_warps_pct": 15.736562500000002,
+          "count": 32,
+          "family": "attention_like",
+          "kernel_name": "kernel_mha",
+          "total_duration_ns": 885800
+        },
+        {
+          "avg_duration_ns": 4554,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 8.243333333333338,
+          "avg_warps_pct": 81.07208333333332,
+          "count": 96,
+          "family": "other",
+          "kernel_name": "__myl_ConcReshReshMove_0x9e01a9325c524679f1c635107d24fa39",
+          "total_duration_ns": 437229
+        },
+        {
+          "avg_duration_ns": 317920,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 23.48,
+          "avg_warps_pct": 14.62,
+          "count": 1,
+          "family": "gemm_like",
+          "kernel_name": "__mye4876dual_gemm_fused_kdag_0x76597598e7edff83d1ddec25a65f208a_tensorop256x128_cga2x4_sm2_acc_float",
+          "total_duration_ns": 317920
+        },
+        {
+          "avg_duration_ns": 3546,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 0.28656250000000005,
+          "avg_warps_pct": 16.118125,
+          "count": 64,
+          "family": "other",
+          "kernel_name": "__myl_Cast_0xa6bd7448f6382143384a3d70e3e8c1a6",
+          "total_duration_ns": 226950
+        },
+        {
+          "avg_duration_ns": 6442,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 0.20419354838709683,
+          "avg_warps_pct": 16.204516129032253,
+          "count": 31,
+          "family": "other",
+          "kernel_name": "__myl_AddCastMulMeanAddSqrtDivMulCastMul_0xddb8a1b072d141cae8e38b595f118f11",
+          "total_duration_ns": 199710
+        },
+        {
+          "avg_duration_ns": 5684,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 0.2009090909090909,
+          "avg_warps_pct": 16.165757575757574,
+          "count": 33,
+          "family": "other",
+          "kernel_name": "__myl_CastMulMeanAddSqrtDivMulCastMul_0x70a609595f134aa262794eaef6c2b62f",
+          "total_duration_ns": 187590
+        },
+        {
+          "avg_duration_ns": 5796,
+          "avg_mem_pct": null,
+          "avg_sm_pct": 1.2887499999999998,
+          "avg_warps_pct": 7.3021875,
+          "count": 32,
+          "family": "other",
+          "kernel_name": "void kernel::applyRopeWriteKV<__half, __half>(T1 *, T1 *, const T1 *, T2 *, const float *, const int *, const int *, const float *, int, int, int, unsigned int, unsigned int, unsigned int, unsigned int, int, int, bool)",
+          "total_duration_ns": 185490
+        }
+      ]
+    }
+  },
+  "phase": "decode",
+  "phase_workload": {
+    "batch_size": 1,
+    "generated_at": "2026-05-06 20:42:34",
+    "input_json": "/home/songzhu3/gpu-profiling/nvfp4-artifacts/runtime/inputs/decode_input.json",
+    "input_token_count": 1083,
+    "max_generate_length": 128,
+    "prompt_kind": "long_decode_context",
+    "resolved_prompt": "How does a large language model work?\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.",
+    "resolved_prompt_kind": "long_decode_context",
+    "target_input_tokens": 1024,
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0
+  },
+  "registered_at": "2026-05-07 12:18:37",
+  "replay_mode": "application",
+  "representative_gemm_kernels": [
+    {
+      "avg_duration_ns": 69912,
+      "avg_mem_pct": null,
+      "avg_sm_pct": 7.77825,
+      "avg_warps_pct": 14.123437500000005,
+      "count": 160,
+      "family": "gemm_like",
+      "kernel_name": "cutlass3x_sm100_bstensorop_s128x64x64gemm_block_scaled_ue4m3xf4_ue4m3xf4_f32_f16_f16_128x64x256_0_tnn_align32_o_vs16_1sm_bias_f16_relu",
+      "total_duration_ns": 11186039
+    },
+    {
+      "avg_duration_ns": 351315,
+      "avg_mem_pct": null,
+      "avg_sm_pct": 21.127096774193546,
+      "avg_warps_pct": 16.788387096774194,
+      "count": 31,
+      "family": "gemm_like",
+      "kernel_name": "__mye6773dual_gemm_fused_kdag_0x76597598e7edff83d1ddec25a65f208a_tensorop256x128_cga2x4_sm2_acc_float",
+      "total_duration_ns": 10890770
+    },
+    {
+      "avg_duration_ns": 4630000,
+      "avg_mem_pct": null,
+      "avg_sm_pct": 45.03,
+      "avg_warps_pct": 16.25,
+      "count": 1,
+      "family": "gemm_like",
+      "kernel_name": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x256x32_stage3_warpsize2x4x1_tensor16x8x16_fused",
+      "total_duration_ns": 4630000
+    },
+    {
+      "avg_duration_ns": 335100,
+      "avg_mem_pct": null,
+      "avg_sm_pct": 22.09,
+      "avg_warps_pct": 16.87,
+      "count": 1,
+      "family": "gemm_like",
+      "kernel_name": "__mye4876dual_gemm_fused_kdag_0x76597598e7edff83d1ddec25a65f208a_tensorop256x128_cga2x4_sm2_acc_float",
+      "total_duration_ns": 335100
+    }
+  ],
+  "representative_iteration": 64,
+  "requested_max_generate_length": 128,
+  "selection_metadata_json": "/home/songzhu3/gpu-profiling/nvfp4-artifacts/reports/decode_ncu_probe_metadata.json",
+  "workflow_backend": "tensorrt_edge_llm",
+  "workflow_id": "redhatai__llama-31-8b-instruct_edgellm_dgxspark_nvfp4_v1"
+}

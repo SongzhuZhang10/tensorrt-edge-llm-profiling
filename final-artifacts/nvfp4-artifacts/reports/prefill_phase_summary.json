@@ -1,0 +1,331 @@
+{
+  "actual_model_id": "RedHatAI/Llama-3.1-8B-Instruct",
+  "nsys_activity_summary": {
+    "gpu_activity": {
+      "activity_end_ns": 3502883772,
+      "activity_span_gpu_time_ms": 71.618784,
+      "activity_span_gpu_time_ns": 71618784,
+      "activity_start_ns": 3431264988,
+      "graph_avg_gpu_time_ms": 0.0,
+      "graph_avg_gpu_time_ns": 0.0,
+      "graph_launch_count": 0,
+      "graph_max_gpu_time_ms": 0.0,
+      "graph_max_gpu_time_ns": 0,
+      "graph_min_gpu_time_ms": 0.0,
+      "graph_min_gpu_time_ns": 0,
+      "graph_total_gpu_time_ms": 0.0,
+      "graph_total_gpu_time_ns": 0,
+      "kernel_launch_count": 679,
+      "memcpy_count": 5,
+      "memset_count": 0,
+      "phase_wall_gpu_time_ms": 71.618784,
+      "phase_wall_gpu_time_ns": 71618784,
+      "phase_wall_source": "activity_span",
+      "total_activity_gpu_time_ms": 71.960826,
+      "total_activity_gpu_time_ns": 71960826,
+      "total_captured_gpu_time_ms": 71.960826,
+      "total_captured_gpu_time_ns": 71960826,
+      "total_kernel_gpu_time_ms": 71.949658,
+      "total_kernel_gpu_time_ns": 71949658,
+      "total_memcpy_gpu_time_ms": 0.011168,
+      "total_memcpy_gpu_time_ns": 11168,
+      "total_memset_gpu_time_ms": 0.0,
+      "total_memset_gpu_time_ns": 0
+    },
+    "phase_capture": {
+      "domain_ids": [
+        0
+      ],
+      "end_ns": 3502918610,
+      "match_count": 1,
+      "range_name": "LLM_PREFILL",
+      "span_ms": 71.700416,
+      "span_ns": 71700416,
+      "start_ns": 3431218194,
+      "total_duration_ms": 71.700416,
+      "total_duration_ns": 71700416
+    },
+    "top_kernels": [
+      {
+        "avg_duration_ms": 0.5204064,
+        "avg_duration_ns": 520406.4,
+        "kernel_name": "__mye8127dual_gemm_fused_kdag_0x80edbd51348d7ea437f7d1363157667d_tensorop128x128_cga1x2_sm1_acc_float",
+        "launch_count": 30,
+        "max_duration_ms": 0.570624,
+        "max_duration_ns": 570624,
+        "total_duration_ms": 15.612192,
+        "total_duration_ns": 15612192
+      },
+      {
+        "avg_duration_ms": 0.444921,
+        "avg_duration_ns": 444921.0,
+        "kernel_name": "fmha_v2_flash_attention_fp16_fp32_64_32_S_q_k_v_128_causal_sm101_kernel_nl",
+        "launch_count": 32,
+        "max_duration_ms": 0.58304,
+        "max_duration_ns": 583040,
+        "total_duration_ms": 14.237472,
+        "total_duration_ns": 14237472
+      },
+      {
+        "avg_duration_ms": 0.13492187234042552,
+        "avg_duration_ns": 134921.87234042553,
+        "kernel_name": "cutlass3x_sm100_bstensorop_s256x128x64gemm_block_scaled_ue4m3xf4_ue4m3xf4_f32_f16_f16_256x128x256_0_tnn_align32_o_vs16_2sm_bias_f16_relu",
+        "launch_count": 94,
+        "max_duration_ms": 0.393248,
+        "max_duration_ns": 393248,
+        "total_duration_ms": 12.682656,
+        "total_duration_ns": 12682656
+      },
+      {
+        "avg_duration_ms": 0.09579796875,
+        "avg_duration_ns": 95797.96875,
+        "kernel_name": "cutlass3x_sm100_bstensorop_s256x256x64gemm_block_scaled_ue4m3xf4_ue4m3xf4_f32_f16_f16_256x256x256_0_tnn_align32_o_vs16_2sm_bias_f16_relu",
+        "launch_count": 64,
+        "max_duration_ms": 0.133728,
+        "max_duration_ns": 133728,
+        "total_duration_ms": 6.13107,
+        "total_duration_ns": 6131070
+      },
+      {
+        "avg_duration_ms": 4.48528,
+        "avg_duration_ns": 4485280.0,
+        "kernel_name": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x256x32_stage3_warpsize2x4x1_tensor16x8x16_fused",
+        "launch_count": 1,
+        "max_duration_ms": 4.48528,
+        "max_duration_ns": 4485280,
+        "total_duration_ms": 4.48528,
+        "total_duration_ns": 4485280
+      },
+      {
+        "avg_duration_ms": 0.129783,
+        "avg_duration_ns": 129783.0,
+        "kernel_name": "__myl_AddCastMulMeanAddSqrtDivMulCastMul_0x92fdabd9f170bc4a6fad1f03835b97d2_vec",
+        "launch_count": 32,
+        "max_duration_ms": 0.1696,
+        "max_duration_ns": 169600,
+        "total_duration_ms": 4.153056,
+        "total_duration_ns": 4153056
+      },
+      {
+        "avg_duration_ms": 0.11555819354838709,
+        "avg_duration_ns": 115558.19354838709,
+        "kernel_name": "__myl_AddCastMulMeanAddSqrtDivMulCastMul_0x5d43ee18386005db23d1ccf40729e2c7_vec",
+        "launch_count": 31,
+        "max_duration_ms": 0.133216,
+        "max_duration_ns": 133216,
+        "total_duration_ms": 3.582304,
+        "total_duration_ns": 3582304
+      },
+      {
+        "avg_duration_ms": 0.062745,
+        "avg_duration_ns": 62745.0,
+        "kernel_name": "void trt_edgellm::kernel::applyRopeWriteKV<__half, __half>(T1 *, T1 *, const T1 *, T2 *, const float *, const int *, const int *, const float *, int, int, int, unsigned int, unsigned int, unsigned int, unsigned int, int, int, bool)",
+        "launch_count": 32,
+        "max_duration_ms": 0.096832,
+        "max_duration_ns": 96832,
+        "total_duration_ms": 2.00784,
+        "total_duration_ns": 2007840
+      },
+      {
+        "avg_duration_ms": 0.0479618064516129,
+        "avg_duration_ns": 47961.8064516129,
+        "kernel_name": "__myl_Cast_0x76e5ecd15118346bd7ce371d6da097f8_vec",
+        "launch_count": 31,
+        "max_duration_ms": 0.073888,
+        "max_duration_ns": 73888,
+        "total_duration_ms": 1.486816,
+        "total_duration_ns": 1486816
+      },
+      {
+        "avg_duration_ms": 0.012624666666666666,
+        "avg_duration_ns": 12624.666666666666,
+        "kernel_name": "__myl_ReplConcReshReshMove_0x58f0a14e126840367da7c66b770aa214_vec",
+        "launch_count": 96,
+        "max_duration_ms": 0.024672,
+        "max_duration_ns": 24672,
+        "total_duration_ms": 1.211968,
+        "total_duration_ns": 1211968
+      },
+      {
+        "avg_duration_ms": 0.034711,
+        "avg_duration_ns": 34711.0,
+        "kernel_name": "__myl_ReplConcReshReshMove_0x67cc1811ca57dc14a7d567eb5f07f6e8_vec",
+        "launch_count": 32,
+        "max_duration_ms": 0.040224,
+        "max_duration_ns": 40224,
+        "total_duration_ms": 1.110752,
+        "total_duration_ns": 1110752
+      },
+      {
+        "avg_duration_ms": 0.015823,
+        "avg_duration_ns": 15823.0,
+        "kernel_name": "__myl_Cast_0xc3f888d4a83a62d687c7206040e1eed7_vec",
+        "launch_count": 64,
+        "max_duration_ms": 0.028448,
+        "max_duration_ns": 28448,
+        "total_duration_ms": 1.012672,
+        "total_duration_ns": 1012672
+      },
+      {
+        "avg_duration_ms": 0.515584,
+        "avg_duration_ns": 515584.0,
+        "kernel_name": "__mye8128dual_gemm_fused_kdag_0x80edbd51348d7ea437f7d1363157667d_tensorop128x128_cga1x2_sm1_acc_float",
+        "launch_count": 1,
+        "max_duration_ms": 0.515584,
+        "max_duration_ns": 515584,
+        "total_duration_ms": 0.515584,
+        "total_duration_ns": 515584
+      },
+      {
+        "avg_duration_ms": 0.497664,
+        "avg_duration_ns": 497664.0,
+        "kernel_name": "__mye5946dual_gemm_fused_kdag_0x80edbd51348d7ea437f7d1363157667d_tensorop128x128_cga1x2_sm1_acc_float",
+        "launch_count": 1,
+        "max_duration_ms": 0.497664,
+        "max_duration_ns": 497664,
+        "total_duration_ms": 0.497664,
+        "total_duration_ns": 497664
+      },
+      {
+        "avg_duration_ms": 0.113728,
+        "avg_duration_ns": 113728.0,
+        "kernel_name": "__myl_AddCastMulMean_0xdfcdf33cc07cde5c7c80df8dba839fa1_vec",
+        "launch_count": 1,
+        "max_duration_ms": 0.113728,
+        "max_duration_ns": 113728,
+        "total_duration_ms": 0.113728,
+        "total_duration_ns": 113728
+      },
+      {
+        "avg_duration_ms": 0.082688,
+        "avg_duration_ns": 82688.0,
+        "kernel_name": "void trt_edgellm::topKStage1<(int)256, (int)8>(const float *, float *, int *, float *, trt_edgellm::SamplingParams)",
+        "launch_count": 1,
+        "max_duration_ms": 0.082688,
+        "max_duration_ns": 82688,
+        "total_duration_ms": 0.082688,
+        "total_duration_ns": 82688
+      },
+      {
+        "avg_duration_ms": 0.037088,
+        "avg_duration_ns": 37088.0,
+        "kernel_name": "cutlass3x_sm100_bstensorop_s128x128x64gemm_block_scaled_ue4m3xf4_ue4m3xf4_f32_f16_f16_128x128x256_0_tnn_align32_o_vs16_1sm_bias_f16_relu",
+        "launch_count": 2,
+        "max_duration_ms": 0.038592,
+        "max_duration_ns": 38592,
+        "total_duration_ms": 0.074176,
+        "total_duration_ns": 74176
+      },
+      {
+        "avg_duration_ms": 0.002026,
+        "avg_duration_ns": 2026.0,
+        "kernel_name": "trt_edgellm::kernel::calCuQCuKVSeqLensAndKVEndIdxsKernel(const int *, const int *, int *, int *, int *, int, int)",
+        "launch_count": 32,
+        "max_duration_ms": 0.002816,
+        "max_duration_ns": 2816,
+        "total_duration_ms": 0.064832,
+        "total_duration_ns": 64832
+      },
+      {
+        "avg_duration_ms": 0.027184,
+        "avg_duration_ns": 27184.0,
+        "kernel_name": "__myl_Dyna_0x605900afe92a5b9e0e5cfc77c86699d2_vec",
+        "launch_count": 2,
+        "max_duration_ms": 0.027232,
+        "max_duration_ns": 27232,
+        "total_duration_ms": 0.054368,
+        "total_duration_ns": 54368
+      },
+      {
+        "avg_duration_ms": 0.027072,
+        "avg_duration_ns": 27072.0,
+        "kernel_name": "__myl_Dyna_0xd5cf50a174571156d21fdc0f6dcb0590_vec",
+        "launch_count": 2,
+        "max_duration_ms": 0.0272,
+        "max_duration_ns": 27200,
+        "total_duration_ms": 0.054144,
+        "total_duration_ns": 54144
+      }
+    ],
+    "top_memcpy": [
+      {
+        "bytes": 4,
+        "context_id": 1,
+        "copy_kind": "Device-to-Host",
+        "duration_ms": 0.00528,
+        "duration_ns": 5280,
+        "end_ns": 3502883772,
+        "start_ns": 3502878492,
+        "stream_id": 13,
+        "throughput_mb_per_s": 0.7575757575757575
+      },
+      {
+        "bytes": 4232,
+        "context_id": 1,
+        "copy_kind": "Host-to-Device",
+        "duration_ms": 0.004832,
+        "duration_ns": 4832,
+        "end_ns": 3431277276,
+        "start_ns": 3431272444,
+        "stream_id": 13,
+        "throughput_mb_per_s": 875.8278145695364
+      },
+      {
+        "bytes": 4,
+        "context_id": 1,
+        "copy_kind": "Host-to-Device",
+        "duration_ms": 0.000512,
+        "duration_ns": 512,
+        "end_ns": 3431265500,
+        "start_ns": 3431264988,
+        "stream_id": 13,
+        "throughput_mb_per_s": 7.812499999999999
+      },
+      {
+        "bytes": 8,
+        "context_id": 1,
+        "copy_kind": "Host-to-Device",
+        "duration_ms": 0.000288,
+        "duration_ns": 288,
+        "end_ns": 3431335868,
+        "start_ns": 3431335580,
+        "stream_id": 13,
+        "throughput_mb_per_s": 27.77777777777778
+      },
+      {
+        "bytes": 4,
+        "context_id": 1,
+        "copy_kind": "Host-to-Device",
+        "duration_ms": 0.000256,
+        "duration_ns": 256,
+        "end_ns": 3431340604,
+        "start_ns": 3431340348,
+        "stream_id": 13,
+        "throughput_mb_per_s": 15.624999999999998
+      }
+    ],
+    "top_memset": []
+  },
+  "phase": "prefill",
+  "phase_workload": {
+    "batch_size": 1,
+    "generated_at": "2026-05-07 13:02:43",
+    "input_json": "/home/songzhu3/gpu-profiling/nvfp4-artifacts/runtime/inputs/prefill_input.json",
+    "input_token_count": 1083,
+    "max_generate_length": 1,
+    "prompt_kind": "long_prefill",
+    "resolved_prompt": "How does a large language model work?\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.\n\nExplain the tokenizer boundary conditions, special tokens, and chat-template expansion.\n\nDescribe how embeddings, self-attention, MLP blocks, and the KV cache interact during autoregressive inference.\n\nInclude practical notes about prefill bandwidth, decode latency, batching, sampling, and memory pressure.\n\nSummarize how export, engine build, and runtime execution differ between x86 host preparation and Jetson Thor deployment.",
+    "resolved_prompt_kind": "long_prefill",
+    "target_input_tokens": 1024,
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0
+  },
+  "precision": "NVFP4",
+  "report_path": "/home/songzhu3/gpu-profiling/nvfp4-artifacts/reports/prefill.nsys-rep",
+  "requested_model_id": "RedHatAI/Llama-3.1-8B-Instruct",
+  "sqlite_path": "/home/songzhu3/gpu-profiling/nvfp4-artifacts/reports/prefill.sqlite",
+  "timestamp": "2026-05-07 13:02:50",
+  "workflow_backend": "tensorrt_edge_llm",
+  "workflow_id": "redhatai__llama-31-8b-instruct_edgellm_dgxspark_nvfp4_v1"
+}
